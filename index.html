@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hearts of Iron IV — Великая стратегическая война</title>
+  <meta name="description" content="Фан-сайт Hearts of Iron IV: факты, галерея и популярные создатели контента." data-i18n-content="pageDescription">
+  <link rel="preconnect" href="https://shared.akamai.steamstatic.com">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+  <div class="loading-screen" id="loadingScreen" aria-live="polite">
+    <div class="loading-emblem">HOI IV</div>
+    <p data-extra="loading">Инициализация штаба…</p>
+    <div class="loading-track"><span></span></div>
+  </div>
+  <header class="topbar">
+    <a class="brand" href="#hero" aria-label="На главную" data-i18n-aria="homeLabel">
+      <span class="brand-mark">HOI</span>
+      <span>HEARTS OF IRON IV</span>
+    </a>
+    <button class="nav-toggle" aria-label="Открыть меню" data-i18n-aria="menuLabel" aria-expanded="false">☰</button>
+    <nav class="nav" aria-label="Основная навигация" data-i18n-aria="navLabel">
+      <a href="#facts" data-i18n="navFacts">Факты</a>
+      <a href="#gallery" data-i18n="navGallery">Галерея</a>
+      <a href="#video" data-i18n="navVideo">Видео</a>
+      <a href="#victories" data-i18n="navVictories">Победы</a>
+      <a href="#mods" data-i18n="navMods">Моды</a>
+      <a href="#creators" data-i18n="navCreators">Создатели</a>
+      <a href="#database" data-extra="navDatabase">База</a>
+      <a href="#tools" data-extra="navTools">Инструменты</a>
+    </nav>
+    <div class="language-switch" role="group" aria-label="Выбор языка" data-i18n-aria="languageLabel">
+      <button type="button" data-language="ru" aria-pressed="true">RU</button>
+      <button type="button" data-language="uk" aria-pressed="false">UA</button>
+      <button type="button" data-language="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="icon-button random-nav" id="randomSection" type="button" title="Случайный раздел" aria-label="Случайный раздел" data-extra-aria="randomSectionLabel">🎲</button>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="map-grid" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="eyebrow" data-i18n="heroEyebrow">Планируй. Строй. Сражайся.</p>
+        <h1 data-i18n="heroTitle">ВОЙНА — ЭТО<br><span>БОРЬБА ВОЛИ</span></h1>
+        <p class="hero-copy" data-i18n="heroCopy">Возглавь любую державу Второй мировой войны и измените ход истории.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="https://store.steampowered.com/app/394360/Hearts_of_Iron_IV/" target="_blank" rel="noopener" data-i18n="buySteam">Купить в Steam</a>
+          <a class="button button-ghost" href="#video" data-i18n="watchGameplay">Смотреть геймплей</a>
+        </div>
+      </div>
+      <div class="hero-stat">
+        <strong>1936</strong>
+        <span data-i18n="startDate">НАЧАЛО ИСТОРИИ</span>
+      </div>
+    </section>
+
+    <section class="ticker" aria-label="Ключевые характеристики" data-i18n-aria="tickerLabel">
+      <span data-i18n="tickerMap"><b>01</b> Глобальная карта</span>
+      <span data-i18n="tickerDiplomacy"><b>02</b> Дипломатия</span>
+      <span data-i18n="tickerIndustry"><b>03</b> Индустриализация</span>
+      <span data-i18n="tickerMultiplayer"><b>04</b> Многопользовательский режим</span>
+    </section>
+
+    <section class="section command-center" id="command-center">
+      <div class="command-toolbar">
+        <form class="site-search" id="siteSearchForm" role="search">
+          <label for="siteSearch" data-extra="searchLabel">Поиск по сайту</label>
+          <div class="search-control">
+            <input id="siteSearch" type="search" autocomplete="off" placeholder="Страны, моды, статьи, инструменты…" data-extra-placeholder="searchPlaceholder">
+            <button type="submit" class="button button-primary" data-extra="searchButton">Найти</button>
+          </div>
+          <div class="search-results" id="searchResults" aria-live="polite"></div>
+        </form>
+        <div class="command-actions">
+          <button type="button" class="utility-button" id="themeToggle" data-extra="themeToggle">🌗 Оформление</button>
+          <button type="button" class="utility-button" id="soundToggle" aria-pressed="false" data-extra="soundToggle">🔇 Звук выкл.</button>
+          <button type="button" class="utility-button" id="randomRecord" data-extra="randomRecord">🎲 Случайный материал</button>
+          <button type="button" class="utility-button" id="printPage" data-extra="print">Печать</button>
+        </div>
+      </div>
+      <div class="dashboard-grid">
+        <article class="dashboard-card quote-card">
+          <span class="dashboard-kicker" data-extra="quoteKicker">Сводка дня · цитата</span>
+          <blockquote id="dailyQuote"></blockquote>
+          <p id="quoteSource"></p>
+        </article>
+        <article class="dashboard-card featured-daily">
+          <span class="dashboard-kicker" data-extra="countryKicker">Держава дня</span>
+          <div id="countryOfDay"></div>
+        </article>
+        <article class="dashboard-card featured-daily">
+          <span class="dashboard-kicker" data-extra="modKicker">Мод дня</span>
+          <div id="modOfDay"></div>
+        </article>
+      </div>
+      <div class="dashboard-bottom">
+        <article class="dashboard-card news-card">
+          <div class="dashboard-title">
+            <h2 data-extra="newsTitle">Сводка обновлений</h2>
+            <span class="version-badge" id="siteVersion">v2.0.0</span>
+          </div>
+          <ul id="siteNews"></ul>
+          <details class="changelog">
+            <summary data-extra="changelog">История изменений</summary>
+            <ol id="changeHistory"></ol>
+          </details>
+        </article>
+        <article class="dashboard-card stats-card">
+          <h2 data-extra="statsTitle">Состав штаба</h2>
+          <div class="stats-grid">
+            <div><strong data-stat="mods">0</strong><span data-extra="statMods">модов</span></div>
+            <div><strong data-stat="countries">0</strong><span data-extra="statCountries">держав</span></div>
+            <div><strong data-stat="records">0</strong><span data-extra="statRecords">справок</span></div>
+            <div><strong data-stat="tools">0</strong><span data-extra="statTools">инструментов</span></div>
+            <div><strong data-stat="visits">0</strong><span data-extra="statVisits">просмотров на этом устройстве</span></div>
+          </div>
+          <p class="privacy-note" data-extra="localStatsNote">Счётчик хранится только в этом браузере — это не общая веб-аналитика.</p>
+        </article>
+      </div>
+      <p class="update-notice" id="updateNotice" hidden></p>
+    </section>
+
+    <section class="section facts" id="facts">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="factsEyebrow">Архивный отдел</p>
+          <h2 data-i18n="factsTitle">Интересные факты</h2>
+        </div>
+        <span class="chapter">РАЗДЕЛ / 01</span>
+      </div>
+      <div class="facts-grid">
+        <article class="fact-card featured">
+          <div class="fact-number">01</div>
+          <h3 data-i18n="fact1Title">Любая нация под контролем</h3>
+          <p data-i18n="fact1Copy">В игре можно играть не только за великие державы, но и за государства с небольшими ресурсами — в одиночку или с модами сообщества.</p>
+        </article>
+        <article class="fact-card">
+          <div class="fact-number">02</div>
+          <h3 data-i18n="fact2Title">Дерево национальных фокусов</h3>
+          <p data-i18n="fact2Copy">Уникальные ветви фокусов позволяют строить альтернативные сценарии исторического развития страны.</p>
+        </article>
+        <article class="fact-card">
+          <div class="fact-number">03</div>
+          <h3 data-i18n="fact3Title">Военное производство</h3>
+          <p data-i18n="fact3Copy">Сборка дивизий и выпуск техники зависят от заводов, ресурсов, логистики и правильного распределения военной промышленности.</p>
+        </article>
+        <article class="fact-card">
+          <div class="fact-number">04</div>
+          <h3 data-i18n="fact4Title">Глубокая стратегия</h3>
+          <p data-i18n="fact4Copy">Сражения учитывают рельеф местности, погоду, снабжение, боевой дух, опыт, командование и типы подразделений.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="gallery">
+      <div class="section-heading light">
+        <div>
+          <p class="eyebrow" data-i18n="galleryEyebrow">Поле боя</p>
+          <h2 data-i18n="galleryTitle">Кадры из войны</h2>
+        </div>
+        <span class="chapter">РАЗДЕЛ / 02</span>
+      </div>
+      <div class="gallery">
+        <button class="gallery-main" data-full="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/394360/ss_242abc1c2ca21f7d8694ba8d9239d8944217b29f.1920x1080.jpg?t=1795531455" aria-label="Открыть первое изображение" data-i18n-aria="image1Label">
+          <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/394360/ss_242abc1c2ca21f7d8694ba8d9239d8944217b29f.1920x1080.jpg?t=1795531455" alt="Карта и интерфейс Hearts of Iron IV" data-i18n-alt="gameImage1">
+        </button>
+        <button class="gallery-side" data-full="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/394360/ss_679ae0d56f3a3b33591262839588c4b1dc6bef12.1920x1080.jpg?t=1795531455" aria-label="Открыть второе изображение" data-i18n-aria="image2Label">
+          <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/394360/ss_679ae0d56f3a3b33591262839588c4b1dc6bef12.1920x1080.jpg?t=1795531455" alt="Военные подразделения на поле боя" data-i18n-alt="gameImage2">
+        </button>
+        <button class="gallery-side" data-full="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/394360/ss_ebcec59e821aa1ee43c6d047eaef4e846af99358.1920x1080.jpg?t=1795531455" aria-label="Открыть третье изображение" data-i18n-aria="image3Label">
+          <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/394360/ss_ebcec59e821aa1ee43c6d047eaef4e846af99358.1920x1080.jpg?t=1795531455" alt="Глобальная стратегическая карта" data-i18n-alt="gameImage3">
+        </button>
+      </div>
+      <div class="gallery-strip" aria-label="Дополнительные кадры Hearts of Iron IV" data-i18n-aria="galleryStripLabel">
+        <button data-full="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/394360/ss_fc239db7ed07e8ec4e6440cd0c6ced88a955d90e.1920x1080.jpg?t=1795531455"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/394360/ss_fc239db7ed07e8ec4e6440cd0c6ced88a955d90e.1920x1080.jpg?t=1795531455" alt="Геймплей Hearts of Iron IV" data-i18n-alt="gameImage4"></button>
+        <button data-full="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/394360/ss_c7916f607a289830f424daebe3e2f281afbb456b.1920x1080.jpg?t=1795531455"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/394360/ss_c7916f607a289830f424daebe3e2f281afbb456b.1920x1080.jpg?t=1795531455" alt="Стратегическая операция в Hearts of Iron IV" data-i18n-alt="gameImage5"></button>
+        <button data-full="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/394360/ss_f07f7ebc18d5e6a9692ec748a4f203fe0c748feb.1920x1080.jpg?t=1795531455"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/394360/ss_f07f7ebc18d5e6a9692ec748a4f203fe0c748feb.1920x1080.jpg?t=1795531455" alt="Боевой интерфейс Hearts of Iron IV" data-i18n-alt="gameImage6"></button>
+      </div>
+    </section>
+
+    <section class="section history-section" id="history">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="historyEyebrow">Архив XX века</p>
+          <h2 data-i18n="historyTitle">Исторические фотографии</h2>
+        </div>
+        <span class="chapter">РАЗДЕЛ / 03</span>
+      </div>
+      <div class="history-grid">
+        <figure>
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/World_War_II_light_tanks_and_self-propelled_weapons.jpg/1280px-World_War_II_light_tanks_and_self-propelled_weapons.jpg" alt="Военная техника Второй мировой войны" data-i18n-alt="historyAlt1">
+          <figcaption data-i18n="historyCaption1">Лёгкая бронетехника Второй мировой войны</figcaption>
+        </figure>
+        <figure>
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Into_the_Jaws_of_Death_23-0455M_edit.jpg/1280px-Into_the_Jaws_of_Death_23-0455M_edit.jpg" alt="Высадка союзников в Нормандии" data-i18n-alt="historyAlt2">
+          <figcaption data-i18n="historyCaption2">Высадка союзных войск в Нормандию</figcaption>
+        </figure>
+        <figure>
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/The_Soviet_Union_1970_CPA_3895_sheet_of_1_%28CPA_3890_and_Moscow_Victory_Parade_of_1945%29.png/1280px-The_Soviet_Union_1970_CPA_3895_sheet_of_1_%28CPA_3890_and_Moscow_Victory_Parade_of_1945%29.png" alt="Парад Победы в Москве 1945 года" data-i18n-alt="historyAlt3">
+          <figcaption data-i18n="historyCaption3">Московский Парад Победы 1945 года</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section video-section" id="video">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="videoEyebrow">Документальные кадры</p>
+          <h2 data-i18n="videoTitle">Посмотри геймплей</h2>
+        </div>
+        <span class="chapter">РАЗДЕЛ / 04</span>
+      </div>
+      <div class="video-frame">
+        <video controls preload="metadata" poster="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/394360/ss_fc239db7ed07e8ec4e6440cd0c6ced88a955d90e.1920x1080.jpg?t=1795531455">
+          <source src="https://video.akamai.steamstatic.com/store_trailer/256664530/movie480_vp9.webm?t=1481736051" type="video/webm">
+        </video>
+      </div>
+    </section>
+
+    <section class="section victories" id="victories">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="victoriesEyebrow">Пути к победе</p>
+          <h2 data-i18n="victoriesTitle">Цели ведущих держав</h2>
+        </div>
+        <span class="chapter">РАЗДЕЛ / 05</span>
+      </div>
+      <p class="victories-intro" data-i18n="victoriesIntro">В Hearts of Iron IV нет единственного обязательного условия победы: это песочница, а результат зависит от сценария, выбранного пути и правил кампании. Вот примеры стратегических целей для ведущих держав.</p>
+      <div class="victory-grid">
+        <article class="victory-card"><span>01</span><h3 data-i18n="countryGermany">Германия</h3><p data-i18n="goalGermany">Укрепить промышленность, доминировать в континентальной Европе и выдержать борьбу на нескольких фронтах.</p></article>
+        <article class="victory-card"><span>02</span><h3 data-i18n="countryUK">Великобритания</h3><p data-i18n="goalUK">Защитить острова и морские пути, удержать союзников и создать плацдарм для возвращения в Европу.</p></article>
+        <article class="victory-card"><span>03</span><h3 data-i18n="countryUSSR">СССР</h3><p data-i18n="goalUSSR">Сохранить государство в начале войны, перенести промышленность в глубь страны и оттеснить противника на запад.</p></article>
+        <article class="victory-card"><span>04</span><h3 data-i18n="countryUSA">США</h3><p data-i18n="goalUSA">Развернуть огромный промышленный потенциал и поддержать союзников в Европе и Тихоокеанском регионе.</p></article>
+        <article class="victory-card"><span>05</span><h3 data-i18n="countryJapan">Япония</h3><p data-i18n="goalJapan">Расширить влияние в Азии и на Тихом океане, удерживая снабжение и морские коммуникации.</p></article>
+        <article class="victory-card"><span>06</span><h3 data-i18n="countryItaly">Италия</h3><p data-i18n="goalItaly">Усилить позиции в Средиземноморье и Северной Африке, координируя действия с союзниками.</p></article>
+        <article class="victory-card"><span>07</span><h3 data-i18n="countryFrance">Франция</h3><p data-i18n="goalFrance">Удержать оборону, пережить первые удары и вернуть страну в число ведущих держав.</p></article>
+        <article class="victory-card"><span>08</span><h3 data-i18n="countryChina">Китай</h3><p data-i18n="goalChina">Сдержать вторжение, объединить силы страны и вернуть контроль над оккупированными территориями.</p></article>
+      </div>
+    </section>
+
+    <section class="section mods" id="mods">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="modsEyebrow">Новые реальности</p>
+          <h2 data-i18n="modsTitle">Популярные моды</h2>
+        </div>
+        <span class="chapter">РАЗДЕЛ / 05</span>
+      </div>
+      <div class="mod-grid">
+        <article class="mod-card">
+          <div class="mod-index">01</div>
+          <h3>Kaiserreich</h3>
+          <p data-i18n="modKaiserreich">Альтернативная история: Германия победила в Первой мировой, а мир переживает новую конфронтацию.</p>
+          <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=1521695605" target="_blank" rel="noopener" data-i18n="modLink">Открыть в Steam Workshop →</a>
+        </article>
+        <article class="mod-card">
+          <div class="mod-index">02</div>
+          <h3>Millennium Dawn</h3>
+          <p data-i18n="modMillennium">Современная геополитика XXI века, новая экономика, политика и армейские системы.</p>
+          <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=2777392649" target="_blank" rel="noopener" data-i18n="modLink">Открыть в Steam Workshop →</a>
+        </article>
+        <article class="mod-card">
+          <div class="mod-index">03</div>
+          <h3>The Road to 56</h3>
+          <p data-i18n="modRoad56">Больше государств, деревьев фокусов, сценариев и новых возможностей для кампании в межвоенный период.</p>
+          <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=820260968" target="_blank" rel="noopener" data-i18n="modLink">Открыть в Steam Workshop →</a>
+        </article>
+        <article class="mod-card">
+          <div class="mod-index">04</div>
+          <h3>The Great War Redux</h3>
+          <p data-i18n="modGreatWar">Перенос стратегии в события Первой мировой войны с историческими фракциями и сражениями.</p>
+          <a href="https://steamcommunity.com/workshop/browse/?appid=394360&searchtext=The%20Great%20War%20Redux" target="_blank" rel="noopener" data-i18n="modLink">Найти в Steam Workshop →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section creators" id="creators">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="creatorsEyebrow">Их война продолжается</p>
+          <h2 data-i18n="creatorsTitle">Известные создатели контента</h2>
+        </div>
+        <span class="chapter">РАЗДЕЛ / 06</span>
+      </div>
+      <div class="creator-grid">
+        <a class="creator-card" href="https://www.youtube.com/results?search_query=Vonsad+HOI4" target="_blank" rel="noopener">
+          <span class="creator-avatar">VS</span>
+          <div><h3>Vonsad</h3><p data-i18n="creatorVonsad">Русскоязычные стратегии и HOI4-сценарии</p></div>
+          <span class="youtube">▶ YouTube</span>
+        </a>
+        <a class="creator-card" href="https://www.youtube.com/results?search_query=Тупой+Солдат+HOI4" target="_blank" rel="noopener">
+          <span class="creator-avatar">ТС</span>
+          <div><h3>Тупой Солдат</h3><p data-i18n="creatorSoldier">Приключения стран и необычные кампании на русском</p></div>
+          <span class="youtube">▶ YouTube</span>
+        </a>
+        <a class="creator-card" href="https://www.youtube.com/results?search_query=HOI4+на+русском+lets+play" target="_blank" rel="noopener">
+          <span class="creator-avatar">RU</span>
+          <div><h3 data-i18n="creatorRussianTitle">Русские летсплеи HOI4</h3><p data-i18n="creatorRussian">Поиск свежих кампаний на русском языке</p></div>
+          <span class="youtube">▶ YouTube</span>
+        </a>
+        <a class="creator-card" href="https://www.youtube.com/results?search_query=HOI4+Україна+Гейміг" target="_blank" rel="noopener">
+          <span class="creator-avatar">UA</span>
+          <div><h3 data-i18n="creatorUkrainianTitle">Українські HOI4-серії</h3><p data-i18n="creatorUkrainian">Пошук україномовних відео та стратегічних кампаний</p></div>
+          <span class="youtube">▶ YouTube</span>
+        </a>
+      </div>
+      <div class="creator-tools">
+        <label><span data-extra="creatorLanguageLabel">Язык контента</span>
+          <select id="creatorLanguage"><option value="all" data-extra="filterAll">Все</option><option value="ru">Русский</option><option value="uk">Українська</option></select>
+        </label>
+        <label><span data-extra="creatorTypeLabel">Формат</span>
+          <select id="creatorType"><option value="all" data-extra="filterAll">Все</option><option value="letsplay" data-extra="letsplay">Летсплеи</option><option value="guides" data-extra="guides">Гайды</option><option value="mods" data-extra="modsType">Моды</option><option value="multiplayer" data-extra="multiplayerType">Мультиплеер</option><option value="memes" data-extra="memes">Мемы</option></select>
+        </label>
+        <article class="author-of-week"><span data-extra="authorOfWeek">Автор недели</span><strong>Vonsad</strong><a href="https://www.youtube.com/results?search_query=Vonsad+HOI4&sp=CAI%253D" target="_blank" rel="noopener" data-extra="recentVideos">Свежие видео на YouTube →</a></article>
+        <form id="creatorSuggestion" class="suggestion-form">
+          <label for="creatorSuggestionInput" data-extra="suggestCreator">Предложить автора</label>
+          <div class="search-control"><input id="creatorSuggestionInput" required maxlength="160" placeholder="Название канала или ссылка" data-extra-placeholder="creatorSuggestionPlaceholder"><button type="submit" class="utility-button" data-extra="saveSuggestion">Сохранить</button></div>
+          <small data-extra="localSuggestionNote">Предложение сохраняется только в этом браузере.</small>
+        </form>
+      </div>
+    </section>
+
+    <section class="support" id="support">
+      <div>
+        <p class="eyebrow" data-i18n="supportEyebrow">Поддержать автора</p>
+        <h2 data-i18n="supportTitle">Помоги проекту расти</h2>
+        <p data-i18n="supportCopy">Вы можете поддержать создание контента переводом на карту.</p>
+      </div>
+      <div class="donation-card">
+        <span>MONO BANK · VISA</span>
+        <strong id="cardNumber">4874 0700 2381 2371</strong>
+        <button id="copyCard" type="button" data-i18n="copyCard">Скопировать реквизиты</button>
+      </div>
+    </section>
+
+    <section class="section knowledge-section" id="database">
+      <div class="section-heading">
+        <div><p class="eyebrow" data-extra="databaseEyebrow">Справочный отдел</p><h2 data-extra="databaseTitle">Энциклопедия штаба</h2></div>
+        <span class="chapter">РАЗДЕЛ / 08</span>
+      </div>
+      <div class="catalog-controls">
+        <label for="catalogType" data-extra="catalogLabel">Раздел каталога</label>
+        <select id="catalogType">
+          <option value="countries" data-extra="catalogCountries">Страны</option>
+          <option value="focuses" data-extra="catalogFocuses">Фокусы</option>
+          <option value="technologies" data-extra="catalogTech">Технологии</option>
+          <option value="equipment" data-extra="catalogEquipment">Техника</option>
+          <option value="ideologies" data-extra="catalogIdeology">Идеологии</option>
+          <option value="events" data-extra="catalogEvents">История</option>
+          <option value="altHistory" data-extra="catalogAlt">Альтернативная история</option>
+          <option value="mods" data-extra="catalogMods">Моды</option>
+          <option value="flags" data-extra="catalogFlags">Флаги</option>
+          <option value="interfaces" data-extra="catalogInterfaces">Интерфейсы</option>
+          <option value="multiplayer" data-extra="catalogMultiplayer">Мультиплеер</option>
+          <option value="creators" data-extra="catalogCreators">Авторы</option>
+        </select>
+        <input id="catalogFilter" type="search" placeholder="Фильтр по каталогу…" data-extra-placeholder="catalogPlaceholder">
+        <select id="catalogDifficulty" aria-label="Сложность">
+          <option value="all" data-extra="filterAnyDifficulty">Любая сложность</option>
+          <option value="easy" data-extra="difficultyEasy">Лёгкая</option>
+          <option value="medium" data-extra="difficultyMedium">Средняя</option>
+          <option value="hard" data-extra="difficultyHard">Сложная</option>
+        </select>
+        <button type="button" id="recommendMods" class="utility-button" data-extra="recommendButton">Подобрать моды</button>
+      </div>
+      <div class="catalog-prefs" id="modPreferences" hidden>
+        <label><input type="checkbox" value="alt" checked> <span data-extra="prefAlt">Альтернативная история</span></label>
+        <label><input type="checkbox" value="modern"> <span data-extra="prefModern">Современность</span></label>
+        <label><input type="checkbox" value="content"> <span data-extra="prefContent">Больше контента</span></label>
+        <label><input type="checkbox" value="ww1"> <span data-extra="prefWW1">Первая мировая</span></label>
+      </div>
+      <div class="mod-filters" id="modFilters" hidden>
+        <label><span data-extra="modEraLabel">Эпоха</span>
+          <select id="modEra"><option value="all" data-extra="filterAll">Все</option><option value="ww1" data-extra="eraWW1">Первая мировая</option><option value="ww2" data-extra="eraWW2">Вторая мировая</option><option value="alt" data-extra="eraAlt">Альтернативная история</option><option value="modern" data-extra="eraModern">Современность</option><option value="fantasy" data-extra="eraFantasy">Фэнтези</option></select>
+        </label>
+        <label><span data-extra="modGenreLabel">Жанр</span>
+          <select id="modGenre"><option value="all" data-extra="filterAll">Все</option><option value="alt" data-extra="genreAlt">Альтернативная история</option><option value="modern" data-extra="genreModern">Современность</option><option value="content" data-extra="genreContent">Больше контента</option><option value="narrative" data-extra="genreNarrative">Сюжетный overhaul</option></select>
+        </label>
+        <label><span data-extra="modScaleLabel">Масштаб</span>
+          <select id="modScale"><option value="all" data-extra="filterAll">Все</option><option value="global" data-extra="scaleGlobal">Глобальные</option></select>
+        </label>
+        <label><span data-extra="modLanguageLabel">Язык базовой версии</span>
+          <select id="modLanguage"><option value="all" data-extra="filterAll">Все</option><option value="en">English</option></select>
+        </label>
+        <label><span data-extra="modCountryLabel">Фокус на державе</span>
+          <select id="modCountry"><option value="all" data-extra="filterAll">Все</option><option value="Germany" data-extra="modGermany">Германия</option><option value="USA" data-extra="modUSA">США</option><option value="USSR" data-extra="modUSSR">СССР</option><option value="Japan" data-extra="modJapan">Япония</option><option value="UnitedKingdom" data-extra="modUK">Великобритания</option><option value="France" data-extra="modFrance">Франция</option><option value="Italy" data-extra="modItaly">Италия</option><option value="China" data-extra="modChina">Китай</option></select>
+        </label>
+      </div>
+      <div class="catalog-actions">
+        <button type="button" id="compareMods" class="utility-button" data-extra="compareMods">Сравнить выбранные моды</button>
+        <button type="button" id="showFavorites" class="utility-button" data-extra="showFavorites">Избранное ★</button>
+        <span id="catalogResultCount" aria-live="polite"></span>
+      </div>
+      <div class="info-grid" id="catalogGrid"></div>
+      <div class="comparison-output" id="comparisonOutput" aria-live="polite"></div>
+    </section>
+
+    <section class="section tool-section" id="tools">
+      <div class="section-heading">
+        <div><p class="eyebrow" data-extra="toolsEyebrow">Инженерный корпус</p><h2 data-extra="toolsTitle">Инструменты кампании</h2></div>
+        <span class="chapter">РАЗДЕЛ / 09</span>
+      </div>
+      <nav class="tool-tabs" id="toolTabs" aria-label="Инструменты"></nav>
+      <div class="tool-panel" id="toolPanel"></div>
+      <p class="privacy-note" data-extra="toolDisclaimer">Расчёты приблизительные и предназначены для планирования; точные значения зависят от версии игры, DLC и модов.</p>
+    </section>
+
+    <section class="section war-room" id="war-room">
+      <div class="section-heading">
+        <div><p class="eyebrow" data-extra="warEyebrow">Штабная доска</p><h2 data-extra="warTitle">War Room</h2></div>
+        <span class="chapter">РАЗДЕЛ / 10</span>
+      </div>
+      <div class="war-room-grid">
+        <article class="war-board">
+          <div class="map-header"><strong data-extra="mapLabel">Оперативная карта</strong><span data-extra="mapDisclaimer">Схема-справочник, не игровая карта</span></div>
+          <div class="ops-map" role="group" aria-label="Оперативная карта" data-extra-aria="mapLabel">
+            <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/394360/ss_242abc1c2ca21f7d8694ba8d9239d8944217b29f.1920x1080.jpg?t=1795531455" alt="Карта HOI4" data-extra-alt="mapAlt">
+            <button class="map-marker" style="--x:48%;--y:35%" data-country="Germany" data-extra="countryGermany">Германия</button>
+            <button class="map-marker" style="--x:68%;--y:34%" data-country="USSR" data-extra="countryUSSR">СССР</button>
+            <button class="map-marker" style="--x:15%;--y:48%" data-country="USA" data-extra="countryUSA">США</button>
+            <button class="map-marker" style="--x:55%;--y:63%" data-country="Italy" data-extra="countryItaly">Италия</button>
+            <button class="map-marker" style="--x:88%;--y:63%" data-country="Japan" data-extra="countryJapan">Япония</button>
+          </div>
+          <div class="map-selection" id="mapSelection" aria-live="polite" data-extra="mapHint">Выберите маркер державы, чтобы перейти к справке.</div>
+        </article>
+        <article class="war-notes">
+          <h3 data-extra="warNotesTitle">План кампании</h3>
+          <label for="warGoals" data-extra="warGoalsLabel">Цели и заметки</label>
+          <textarea id="warGoals" rows="9" placeholder="Цели, этапы, состав союзников…" data-extra-placeholder="warNotesPlaceholder"></textarea>
+          <button id="saveWarNotes" type="button" class="button button-primary" data-extra="saveNotes">Сохранить на устройстве</button>
+          <p id="warSaveStatus" aria-live="polite"></p>
+        </article>
+      </div>
+      <div class="campaign-grid">
+        <article class="dashboard-card">
+          <h3 data-extra="scenarioTitle">Сценарии и гипотезы</h3>
+          <div id="scenarioList"></div>
+        </article>
+        <article class="dashboard-card">
+          <h3 data-extra="glossaryTitle">Мультиплеер: краткий справочник</h3>
+          <div id="multiplayerGlossary"></div>
+        </article>
+      </div>
+      <div class="feedback-box">
+        <h3 data-extra="feedbackTitle">Обратная связь</h3>
+        <form id="feedbackForm">
+          <select id="feedbackType" aria-label="Тип обращения">
+            <option value="bug" data-extra="feedbackBug">Сообщить об ошибке</option>
+            <option value="idea" data-extra="feedbackIdea">Предложить функцию</option>
+            <option value="review" data-extra="feedbackReview">Оставить отзыв</option>
+          </select>
+          <textarea id="feedbackText" required maxlength="1000" rows="3" placeholder="Опишите сообщение…" data-extra-placeholder="feedbackPlaceholder"></textarea>
+          <button type="submit" class="utility-button" data-extra="saveFeedback">Сохранить / скопировать</button>
+        </form>
+        <p class="privacy-note" data-extra="feedbackPrivacy">Без сервера сообщение не отправляется: можно скопировать его и отправить владельцу сайта отдельно.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand">HEARTS OF IRON IV</div>
+    <p data-i18n="footerNotice">Фан-сайт. Hearts of Iron IV — торговая марка Paradox Interactive AB.</p>
+  </footer>
+
+  <dialog class="lightbox" aria-label="Просмотр изображения" data-i18n-aria="lightboxLabel">
+    <button class="lightbox-close" aria-label="Закрыть" data-i18n-aria="closeLabel">×</button>
+    <img src="" alt="">
+  </dialog>
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Наверх" title="Наверх" data-extra-aria="top">↑</button>
+  <div class="toast" id="siteToast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+  <script src="features.js"></script>
+</body>
+</html>

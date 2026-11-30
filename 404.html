@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>404 — Операция провалена</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: #171714; color: #eee8d8; }
+    main { width: min(680px, 100%); padding: clamp(28px, 7vw, 70px); border: 1px solid #736a54; background: #22231e; text-align: center; }
+    .code { color: #c3a66a; font: clamp(80px, 20vw, 150px)/.9 Georgia, serif; }
+    h1 { margin: 20px 0; font: clamp(28px, 6vw, 48px) Georgia, serif; letter-spacing: 0; }
+    p { color: #b4ad99; line-height: 1.7; }
+    .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .language-switch { justify-content: center; margin: 0 auto 28px; width: max-content; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="language-switch" role="group" aria-label="Язык">
+      <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+      <button type="button" data-lang="uk" aria-pressed="false">UA</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <div class="code">404</div>
+    <h1 id="title">Операция провалена. Объект не найден.</h1>
+    <p id="message">Запрошенная страница отсутствует на оперативной карте. Вернитесь в штаб и выберите другой маршрут.</p>
+    <div class="actions">
+      <a class="button button-primary" href="./" id="home">Вернуться на главную</a>
+      <a class="button button-ghost" href="./#database" id="database">Открыть энциклопедию</a>
+    </div>
+  </main>
+  <script>
+    const copy = {
+      ru: ["Операция провалена. Объект не найден.", "Запрошенная страница отсутствует на оперативной карте. Вернитесь в штаб и выберите другой маршрут.", "Вернуться на главную", "Открыть энциклопедию"],
+      uk: ["Операцію зірвано. Об’єкт не знайдено.", "Запитаної сторінки немає на оперативній мапі. Поверніться до штабу й оберіть інший маршрут.", "На головну", "Відкрити енциклопедію"],
+      en: ["Operation failed. Target not found.", "The requested page is missing from the operations map. Return to headquarters and choose another route.", "Return home", "Open the encyclopedia"]
+    };
+    document.querySelectorAll("[data-lang]").forEach((button) => button.addEventListener("click", () => {
+      const language = button.dataset.lang;
+      const [title, message, home, database] = copy[language];
+      document.documentElement.lang = language;
+      document.querySelector("#title").textContent = title;
+      document.querySelector("#message").textContent = message;
+      document.querySelector("#home").textContent = home;
+      document.querySelector("#database").textContent = database;
+      document.querySelectorAll("[data-lang]").forEach((option) => option.setAttribute("aria-pressed", String(option === button)));
+    }));
+  </script>
+</body>
+</html>
